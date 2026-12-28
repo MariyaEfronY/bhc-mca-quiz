@@ -1,0 +1,1 @@
+import Shell from '@/components/shell';import {readSession} from '@/lib/auth';import {redirect} from 'next/navigation';export default async function DashboardLayout({children}:{children:React.ReactNode}){const session=await readSession();if(!session||!['SUPER_ADMIN','ORGANIZER'].includes(session.role))redirect('/login');return <Shell>{children}</Shell>}

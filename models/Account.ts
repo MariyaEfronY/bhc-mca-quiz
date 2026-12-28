@@ -1,0 +1,3 @@
+import mongoose,{Schema,models,model} from 'mongoose';
+const AccountSchema=new Schema({name:{type:String,required:true},email:{type:String,required:true,lowercase:true,trim:true,unique:true},passwordHash:{type:String,required:true},role:{type:String,enum:['SUPER_ADMIN','ORGANIZER','PROJECTOR'],required:true},eventId:{type:Schema.Types.ObjectId,ref:'Event'},status:{type:String,enum:['ACTIVE','DISABLED'],default:'ACTIVE'},permissions:{type:[String],default:[]},assignedEventIds:[{type:Schema.Types.ObjectId,ref:'Event'}]},{timestamps:true});
+export default models.Account||model('Account',AccountSchema);

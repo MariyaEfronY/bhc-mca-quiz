@@ -1,0 +1,1 @@
+import Sidebar from "./sidebar"; import Topbar from "./topbar"; export default function Shell({ children }: { children: React.ReactNode }) { return <div className="min-h-screen bg-[#f6f8fc]"><div className="flex min-h-screen"><Sidebar /><div className="min-w-0 flex-1"><Topbar /><main className="mesh min-h-[calc(100vh-76px)] px-5 py-7 md:px-8">{children}</main></div></div></div> }

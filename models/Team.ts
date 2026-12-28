@@ -1,0 +1,1 @@
+import mongoose,{Schema,models,model} from 'mongoose';const S=new Schema({eventId:{type:Schema.Types.ObjectId,ref:'Event',required:true},name:{type:String,required:true},code:{type:String,required:true},status:{type:String,default:'ACTIVE'}},{timestamps:true});S.index({eventId:1,code:1},{unique:true});export default models.Team||model('Team',S);

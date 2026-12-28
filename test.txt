@@ -1,0 +1,58 @@
+QUIZFLOW — LOCAL TEST GUIDE
+===========================
+
+IMPORTANT: There are no pre-created demo credentials in this repository.
+Create the initial Super Admin from an interactive terminal. Do not use a shared/default password.
+
+1) Configure .env.local with MONGODB_URI and AUTH_SECRET.
+2) Run: npm install
+3) Run: npm run admin:create
+4) Enter the Super Admin name, email and a unique password of at least 12 characters when prompted. Password entry is hidden.
+5) Run: npm run dev
+6) Open: http://localhost:3000/login
+
+TEST SCENARIOS
+--------------
+A. Fresh database
+   - Dashboard counts should all be zero.
+   - Event list, organizer list and team list should show empty states.
+   - No event/team/question is seeded automatically.
+
+B. Super Admin
+   - Create an event from Events.
+   - Create an organizer from Organizers.
+   - Assign that organizer to the event and grant only needed permissions.
+   - Confirm the organizer appears from MongoDB after refresh.
+
+C. Organizer event setup
+   - Sign in as the organizer.
+   - Confirm only assigned events are listed.
+   - Create teams.
+   - Configure each round and refresh; saved values must remain.
+
+D. Questions
+   - Import an XLSX workbook with question, questionType, optionA, optionB, optionC, optionD, correctAnswer and optional explanation.
+   - Invalid rows should fail validation without partial insert.
+   - Marks, negative marks and timer values belong in Round Configuration, not Excel.
+   - Image-question creation must use S3 object keys and not store image bytes in MongoDB.
+
+E. Assignment and live event
+   - Publish valid questions and assign exactly questionsPerTeam questions to each team.
+   - Sign in to the projector with the separate projector account created by Super Admin.
+   - Start a team from organizer Live Control.
+   - Verify projector state updates and recovers after refresh.
+   - Reveal answer only after organizer action.
+   - Verify timer expiry and pause/resume behavior.
+
+F. Evaluation and results
+   - Evaluate Correct, Incorrect and Pass.
+   - Re-submit the same evaluation and verify it is rejected as duplicate.
+   - Confirm results are calculated from persisted evaluation records.
+
+SECURITY
+--------
+- Never commit .env.local.
+- Never paste the Root Ably key into browser code or public screenshots.
+- Never use the demo/test environment for real participant data.
+- Replace credentials and rotate any secret that has been exposed.
+- This test guide is not a substitute for full production security and load testing.

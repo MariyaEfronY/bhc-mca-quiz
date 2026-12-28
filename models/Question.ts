@@ -1,0 +1,4 @@
+import mongoose,{Schema,models,model} from 'mongoose';
+const Option=new Schema({key:String,type:{type:String,enum:['TEXT','IMAGE'],default:'TEXT'},text:String,s3Key:String},{_id:false});
+const QuestionSchema=new Schema({eventId:{type:Schema.Types.ObjectId,ref:'Event',required:true},roundNumber:{type:Number,required:true},sequence:{type:Number,default:0},contentType:{type:String,enum:['TEXT','IMAGE','MIXED'],required:true},questionText:String,questionImageKey:String,questionType:{type:String,enum:['TEXT','MCQ','IMAGE','IMAGE_MCQ','MIXED'],required:true},options:{type:[Option],default:[]},correctAnswer:{type:String,required:true,select:false},explanation:String,status:{type:String,enum:['DRAFT','PUBLISHED','ARCHIVED'],default:'DRAFT'}},{timestamps:true});
+QuestionSchema.index({eventId:1,roundNumber:1,sequence:1});export default models.Question||model('Question',QuestionSchema);

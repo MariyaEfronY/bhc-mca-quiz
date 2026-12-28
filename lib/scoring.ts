@@ -1,0 +1,1 @@
+export type Decision="CORRECT"|"INCORRECT"|"PASS"; export type Scoring={correctMarks:number;incorrectMarks:number;negativeMarks:number}; export function calculateAward(decision:Decision,rule:Scoring){if(decision==="CORRECT")return rule.correctMarks;if(decision==="INCORRECT")return rule.incorrectMarks-rule.negativeMarks;return 0;}
